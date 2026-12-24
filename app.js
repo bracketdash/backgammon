@@ -118,6 +118,9 @@ function drawStack(el, count, color, most = 5) {
   const stack = el.querySelector(".stack"), show = Math.min(count, most);
   let html = "";
   for (let i = 0; i < show; i++) html += `<span class="checker ${color}">${i === show - 1 && count > most ? count : ""}</span>`;
+  // Only a stack that changed is made again: its checkers may still be moving when the suggestions arrive.
+  if (stack.dataset.shows === html) return;
+  stack.dataset.shows = html;
   stack.innerHTML = html;
 }
 
@@ -147,7 +150,6 @@ function render(minnie) {
     const count = isOff ? offOf(b, place === OFF1 ? 1 : 2) : b[place];
     const n = Math.abs(count), color = isOff ? (place === OFF1 ? "white" : "red") : count > 0 ? "white" : "red";
     drawStack(el, n, color, isOff ? 1 : isBar ? 3 : 5);
-    if (isOff && n > 1) el.querySelector(".checker").textContent = n;
     const at = pointOf(place, player);
     const number = el.querySelector(".number");
     if (number) number.textContent = at;
@@ -164,10 +166,11 @@ function render(minnie) {
 
   // The dice in the middle: the ones already used fade.
   const left = part ? part.dice.slice() : state.d ? (state.d[0] === state.d[1] ? [0, 0, 0, 0].map(() => state.d[0]) : state.d) : [];
-  $("rolled").innerHTML = state.d && !editing ? (() => {
+  const rolledNow = state.d && !editing ? (() => {
     const all = state.d[0] === state.d[1] ? [0, 0, 0, 0].map(() => state.d[0]) : state.d, rest = left.slice();
     return all.map((d) => { const i = rest.indexOf(d); if (i >= 0) rest.splice(i, 1); return `<span class="${i < 0 ? "used" : ""} ${player === 1 ? "white" : "red"}">${dieFace(d)}</span>`; }).join("");
   })() : "";
+  if ($("rolled").dataset.shows !== rolledNow) $("rolled").innerHTML = $("rolled").dataset.shows = rolledNow; // the dice may still be tumbling
   const cubeEl = $("cube");
   cubeEl.hidden = !useCube;
   cubeEl.textContent = state.v;
@@ -314,6 +317,7 @@ const PACE = 340; // milliseconds for one checker to cross
 function stopMoving() {
   moving.forEach((a) => a.cancel());
   moving = [];
+  boardEl.querySelectorAll(".checker").forEach((el) => { el.style.zIndex = ""; });
 }
 
 /**
@@ -348,18 +352,20 @@ function animate(steps, b, player) {
     const el = take(placeOf(path[path.length - 1], player));
     const legs = path.length - 1, length = time * (1 + (legs - 1) * 0.6);
     if (el) {
+      el.style.zIndex = 5; // over the ones that stay
       const home = el.getBoundingClientRect(), x = home.left + home.width / 2, y = home.top + home.height / 2;
       moving.push(el.animate(path.map((p, i) => {
         const at = i === legs ? { x, y } : spot(placeOf(p, player));
-        return { transform: `translate(${(at.x - x) / zoom}px, ${(at.y - y) / zoom}px)`, zIndex: 5 };
+        return { transform: `translate(${(at.x - x) / zoom}px, ${(at.y - y) / zoom}px)` };
       }), { duration: length, delay, easing: "ease-in-out", fill: "backwards" }));
     }
     for (const { point, leg } of hits) {
       // The checker it hit waits there, then goes to the bar.
       const bar = take(placeOf(B.BAR, B.other(player)));
       if (!bar) continue;
+      bar.style.zIndex = 4;
       const r = bar.getBoundingClientRect(), s = spot(placeOf(point, player));
-      moving.push(bar.animate([{ transform: `translate(${(s.x - r.left - r.width / 2) / zoom}px, ${(s.y - r.top - r.height / 2) / zoom}px)`, zIndex: 4 }, { transform: "none", zIndex: 4 }],
+      moving.push(bar.animate([{ transform: `translate(${(s.x - r.left - r.width / 2) / zoom}px, ${(s.y - r.top - r.height / 2) / zoom}px)` }, { transform: "none" }],
         { duration: time, delay: delay + (length * leg) / legs - time * 0.15, easing: "ease-in-out", fill: "backwards" }));
     }
     delay += length * 0.8;
