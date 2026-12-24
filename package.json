@@ -1,0 +1,14 @@
+{
+  "name": "backgammon",
+  "private": true,
+  "description": "Tell it your roll in backgammon to see the best plays, how often each one wins, and when to double, or play against MinnieMax.",
+  "scripts": {
+    "test": "node --test",
+    "stamp": "node tools/stamp.js",
+    "train": "node tools/train.js"
+  },
+  "devDependencies": {
+    "playset": "^1.1.2",
+    "minnie-max": "^7.0.1"
+  }
+}
