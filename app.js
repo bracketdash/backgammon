@@ -1,4 +1,4 @@
-/* Backgammon Helper's page. backgammon.js has the rules and the looking ahead, judge.js the judging. */
+/* Backgammon's page. backgammon.js has the rules and the looking ahead, judge.js the judging. */
 const B = window.Backgammon;
 const STORAGE_KEY = "backgammon", FLIP_KEY = "backgammon-flipped", CUBE_KEY = "backgammon-cube";
 const { hidden, text } = window.BACKGAMMON_WEIGHTS;

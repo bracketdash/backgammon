@@ -1,4 +1,4 @@
-/* Backgammon Helper: only what's particular to this app.
+/* Backgammon: only what's particular to this app.
    The frame, controls and colors come from Playset (playset.css). */
 
 .ps-container h2 { margin: 0 0 var(--ps-space-2); }

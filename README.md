@@ -1,4 +1,4 @@
-# Backgammon Helper
+# Backgammon
 
 1. Go here: https://bracketdash.github.io/backgammon/
 2. Start with the opening roll: tap White's die, then Red's. The higher one goes first and plays both. After that, tap the two dice you rolled (or type them), or tap *Roll for me*. The line above the board says whose turn it is. The numbers on the points are always for the player whose turn it is.
