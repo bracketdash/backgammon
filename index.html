@@ -8,7 +8,7 @@
     <link rel="icon" href="https://bracketdash.github.io/hatchlings/images/egg.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/playset@^1.3/playset.css" />
     <link rel="stylesheet" href="https://bracketdash.github.io/hatchlings/plugs.css" />
-    <link rel="stylesheet" href="styles.css?v=45b7970a" />
+    <link rel="stylesheet" href="styles.css?v=5769394d" />
     <script>try { document.documentElement.dataset.psTheme = localStorage.getItem("ps-theme") || "auto"; } catch (e) { document.documentElement.dataset.psTheme = "auto"; }</script>
     <meta name="theme-color" content="#28343f" />
   </head>
@@ -70,17 +70,18 @@
             <div class="ps-segmented ps-segmented--block" role="radiogroup" aria-label="What a tap does" id="tool"></div>
             <label class="cube-pick" id="cube-pick">Doubling cube <select id="cube-at"></select></label>
           </div>
+        </div>
+        <div class="ps-pane">
+          <h2 id="best-title">Best plays</h2>
+          <p class="ps-hint" id="about"></p>
+          <ol class="plays" id="plays" hidden></ol>
+          <button type="button" class="ps-btn--link" id="more" hidden></button>
           <div class="ps-row">
             <button type="button" id="switch-turn"></button>
             <button type="button" id="edit">Edit board</button>
             <button type="button" id="starting" hidden>Starting board</button>
             <button type="button" id="clear" hidden>Clear board</button>
           </div>
-        </div>
-        <div class="ps-pane">
-          <h2 id="best-title">Best plays</h2>
-          <p class="ps-hint" id="about"></p>
-          <ol class="plays" id="plays" hidden></ol>
           <minnie-max-controls class="minniemax" sides="White,Red"></minnie-max-controls>
           <div class="ps-options">
             <label>Doubling cube <span class="ps-switch"><input type="checkbox" id="use-cube" /></span></label>
@@ -114,6 +115,6 @@
     <script src="judge.js?v=3e93215d"></script>
     <script src="backgammon.js?v=bd8cbc65"></script>
     <script src="https://bracketdash.github.io/hatchlings/speed.js"></script>
-    <script src="app.js?v=b5fe25f6"></script>
+    <script src="app.js?v=a1f573b6"></script>
   </body>
 </html>

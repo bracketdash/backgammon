@@ -2,7 +2,7 @@
 
 1. Go here: https://bracketdash.github.io/backgammon/
 2. Start with the opening roll: tap White's die, then Red's. The higher one goes first and plays both. After that, tap the two dice you rolled (or type them), or tap *Roll for me*. The line above the board says whose turn it is. The numbers on the points are always for the player whose turn it is.
-3. See the best play marked on the board, and the best five in a list. Each says what it does (hits, points made, how many of the 36 rolls hit you where it costs), how often it wins, how often it wins or loses a gammon, and what it costs next to the best one.
+3. See the best play marked on the board, and the best three in a list (**Show more** adds the next few). Each says what it does (hits, points made, how many of the 36 rolls hit you where it costs), how often it wins, how often it wins or loses a gammon, and what it costs next to the best one.
 4. Tap a play to make it. Or tap a checker, then where it goes; one checker can use both dice in one tap. Undo takes back one checker at a time, then whole moves.
 5. The checkers move one after another, so you can follow a play. The arrow at the top right switches between normal and fast. (If your device is set to reduce motion, they just change.) The arrows above the board turn it around, for someone sitting on the other side.
 6. Playing with the doubling cube? Turn it on under the control bar. Before each roll it says whether to double, and when you're offered one, whether to take it.

@@ -7,7 +7,8 @@ const judge = B.withEndings(B.Judge.network(B.Judge.unpack(text), hidden).judge)
 const $ = (id) => document.getElementById(id);
 const boardEl = $("board"), diceEl = $("dice"), actionsEl = $("actions"), playsEl = $("plays");
 
-const SHOWN = 5; // how many plays the list shows
+const SHOWN = 3, ALL = 6; // how many plays the list shows, before and after Show more
+let showAll = false;
 // How far each effort looks: the board after a play, then the other side's roll, then the one after that too.
 const AHEAD = { manual: B.FULL, low: 1, medium: 2, high: B.FULL };
 
@@ -288,13 +289,15 @@ function drawActions(minnie, state, player, end, ai) {
 function drawPlays(minnie, state, player, end, ai) {
   const on = !minnie.editing && !end && !ai && state.d && scores && !(part && part.steps.length);
   playsEl.hidden = !on;
+  $("more").hidden = !on || scores.length <= SHOWN;
   $("about").textContent = on ? (scores.length > 1 ? "Tap one to play it. The last number is what it costs you next to the best one, in points a game." : "It's the only play.")
     : end || ai || minnie.editing ? "The best plays for a roll show here."
       : !minnie.highlight ? "Tick Highlight best move to see them."
         : state.d ? (part && part.steps.length ? "Finish the play, or undo it to see them again." : "Thinking…") : "Put in a roll to see them.";
   if (!on) return;
   const b = B.seenBy(state, player), top = scores[0].score;
-  playsEl.replaceChildren(...scores.slice(0, SHOWN).map(({ move, score, depth }, i) => {
+  $("more").textContent = showAll ? "Show fewer" : `Show ${Math.min(ALL, scores.length) - SHOWN} more`;
+  playsEl.replaceChildren(...scores.slice(0, showAll ? ALL : SHOWN).map(({ move, score, depth }, i) => {
     const li = document.createElement("li"), odds = oddsOf(move, depth), cost = top - score;
     li.innerHTML = `<button type="button" class="ps-plain play${i ? "" : " is-best"}"><span class="play__top"><b></b><span class="play__cost"></span></span><span class="play__what"></span><span class="play__odds"><span>Wins <b>${percent(odds[0])}</b></span><span>Gammons ${percent(odds[1])}</span><span>Lost gammons ${percent(odds[2])}</span></span></button>`;
     li.querySelector("b").textContent = B.notation(b, move.steps);
@@ -558,6 +561,7 @@ new MinnieMax({
       render(minnie);
     });
     $("undo").addEventListener("click", () => undo(minnie));
+    $("more").addEventListener("click", () => { showAll = !showAll; render(minnie); });
     $("switch-turn").addEventListener("click", () => {
       const { state } = shown(minnie);
       minnie.switchTurn({ ...state, d: null, ask: false, n: Math.max(1, state.n) });
