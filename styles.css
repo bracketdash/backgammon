@@ -232,3 +232,12 @@
   .board { max-width: max(250px, calc((100dvh / var(--ps-zoom) - 292px) * 1.045)); }
   .pick-die { flex-basis: 40px; }
 }
+
+/* ---------- staying put ---------- */
+
+/* Side by side, the buttons come before the list of plays, which is a different length every roll. */
+@media (min-width: 960px) {
+  .ps-panes > .ps-pane:last-child { display: flex; flex-direction: column; }
+  #best-title, #about, .plays, #more { order: 1; }
+  .ps-pane + .ps-pane > h2:first-child { margin-top: var(--ps-space-5); }
+}
