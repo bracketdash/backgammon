@@ -6,9 +6,9 @@
     <title>Backgammon</title>
     <meta name="description" content="Play backgammon, or tell it your roll in a real game, and see the best plays, how often each one wins, and when to double. MinnieMax can play either side." />
     <link rel="icon" href="https://bracketdash.github.io/hatchlings/images/egg.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/playset@^1.3/playset.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/playset@^1.6/playset.css" />
     <link rel="stylesheet" href="https://bracketdash.github.io/hatchlings/plugs.css" />
-    <link rel="stylesheet" href="styles.css?v=3c789a1a" />
+    <link rel="stylesheet" href="styles.css?v=ebb8f909" />
     <script>try { document.documentElement.dataset.psTheme = localStorage.getItem("ps-theme") || "auto"; } catch (e) { document.documentElement.dataset.psTheme = "auto"; }</script>
     <meta name="theme-color" content="#28343f" />
   </head>
@@ -51,12 +51,13 @@
               <li>Ahead in the race? Play it safe and get past. Behind? Hold a point in the other side's home and wait for a shot.</li>
             </ul>
           </ps-help>
+          <ps-speed-toggle></ps-speed-toggle>
           <ps-theme-toggle></ps-theme-toggle>
         </div>
       </header>
       <div class="ps-container ps-panes">
         <div class="ps-pane">
-          <div class="turn-line">
+          <div class="ps-turn-line">
             <button type="button" class="ps-btn--icon" id="flip" aria-label="Turn the board around" title="Turn the board around"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V5" /><path d="M4 9l4-4 4 4" /><path d="M16 4v15" /><path d="M12 15l4 4 4-4" /></svg></button>
             <p class="ps-turn" id="status" aria-live="polite"></p>
             <button type="button" class="ps-btn--icon" id="undo" aria-label="Undo move" title="Undo move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L4 9l4 4" /><path d="M4 9h10a5.5 5.5 0 0 1 0 11h-3" /></svg></button>
@@ -107,14 +108,13 @@
         </footer>
       </div>
     </main>
-    <script src="https://cdn.jsdelivr.net/npm/playset@^1.3/playset.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/playset@^1.3/plugins/utils/playset-utils.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/minnie-max@^7.1/minnie-max.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/minnie-max@^7.1/minnie-max-controls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/playset@^1.6/playset.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/playset@^1.6/plugins/utils/playset-utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/minnie-max@^7.3/minnie-max.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/minnie-max@^7.3/minnie-max-controls.js"></script>
     <script src="weights.js?v=32ba316b"></script>
     <script src="judge.js?v=3e93215d"></script>
     <script src="backgammon.js?v=bd8cbc65"></script>
-    <script src="https://bracketdash.github.io/hatchlings/speed.js"></script>
-    <script src="app.js?v=fd9c535b"></script>
+    <script src="app.js?v=aa69464f"></script>
   </body>
 </html>

@@ -19,7 +19,6 @@ let die1 = 0;         // the first die tapped, while the second is still to come
 let part = null;      // a roll partly played by hand: { b, dice, steps, ends, before }
 let from = -1;        // the checker picked up, as its player counts the points
 let tool = "white";   // what a tap does while editing
-let seen = null;      // the last step drawn, so only a new move is animated
 let moving = [];      // animations playing now
 let mine = null;      // the steps still to show of a play made here: the rest were shown as they were made
 
@@ -311,9 +310,6 @@ const oddsOf = (move, depth) => move.odds[Math.min(depth, move.odds.length) - 1]
 
 /* ---------- showing a move happen ---------- */
 
-/** How many times normal speed to play: the switch in the header (speed.js, shared by all the apps). */
-const rate = () => window.AnimationSpeed?.rate() ?? 1;
-const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const PACE = 340; // milliseconds for one checker to cross
 
 /** Stop what's playing: the board is up to date already, so it's just drawn as it is. */
@@ -328,7 +324,7 @@ function stopMoving() {
  * `steps` and `b`, the board before them, are as `player` counts.
  */
 function animate(steps, b, player) {
-  if (still() || !steps.length) return 0;
+  if (Playset.calm() || !steps.length) return 0;
   const now = Int8Array.from(b), runs = [];
   for (const [f, t] of steps) {
     const hit = B.step(now, f, t);
@@ -337,7 +333,7 @@ function animate(steps, b, player) {
     else runs.push((run = { path: [f, t], at: t, hits: [] }));
     if (hit) run.hits.push({ point: t, leg: run.path.length - 1 });
   }
-  const time = PACE / rate(), zoom = boardEl.getBoundingClientRect().width / boardEl.offsetWidth || 1;
+  const time = PACE / Playset.speed.rate(), zoom = Playset.zoom(boardEl);
   const spot = (place) => { // where a checker on this place shows: the top of its stack, or where the first would go
     const el = places[place], stack = el.querySelector(".stack"), last = stack.lastElementChild;
     const r = (last || stack).getBoundingClientRect(), size = places[1].offsetWidth * zoom;
@@ -378,8 +374,8 @@ function animate(steps, b, player) {
 
 /** Dice just rolled tumble in. */
 function tumble() {
-  if (still()) return 0;
-  const time = 380 / rate();
+  if (Playset.calm()) return 0;
+  const time = 380 / Playset.speed.rate();
   $("rolled").querySelectorAll(".die").forEach((el, i) => moving.push(el.animate(
     [{ transform: `translateX(${i % 2 ? 26 : -26}px) rotate(${i % 2 ? 200 : -200}deg) scale(0.7)`, opacity: 0.2 }, { transform: "none", opacity: 1 }], { duration: time, easing: "cubic-bezier(0.2, 0.7, 0.3, 1)", fill: "backwards" })));
   return time;
@@ -387,26 +383,25 @@ function tumble() {
 
 /* ---------- thinking ---------- */
 
-function think(minnie) {
-  const { history } = minnie, now = history[history.length - 1], before = history[history.length - 2];
-  const isNew = now !== seen && !!before && before === seen, changed = now !== seen;
-  const { state, player } = now;
-  scores = null;
-  if (changed || minnie.editing) {
+function think(minnie, { stepped = false, before = null } = {}) {
+  const { state, player } = minnie.getState();
+  if (stepped || minnie.editing) {
     stopMoving();
     die1 = 0;
     from = -1;
     part = null;
   }
-  if (changed) seen = now;
   if (!part && state.d && !minnie.editing && !B.result(state)) {
     const b = B.seenBy(state, player), all = B.plays(b, ...state.d);
     part = { b, dice: state.d[0] === state.d[1] ? new Array(4).fill(state.d[0]) : state.d.slice(), steps: [], ends: new Set(all.map((p) => B.keyOf(p.b))), none: !all[0].steps.length };
     if (b[B.BAR] > 0 && !part.none) from = B.BAR; // it has to go first
   }
   minnie.maxMovesAhead = AHEAD[player === 1 ? minnie.p1 : minnie.p2];
-  render(minnie);
-  if (isNew) {
+  minnie.suggest((moves) => { // at once with none, then again with some to show
+    scores = moves;
+    render(minnie);
+  });
+  if (before) {
     const shownYet = mine;
     mine = null;
     let time = 0;
@@ -417,13 +412,8 @@ function think(minnie) {
       else if (move) time = animate(move.steps, b, before.player);
     }
     // MinnieMax's next move waits for this one, and a moment to take it in.
-    minnie.minMoveTime = time + 450 / rate();
-  } else minnie.minMoveTime = 450 / rate();
-  minnie.getSuggestions().then((moves) => {
-    if (!moves) return; // nothing to show, or the board has changed since
-    scores = moves;
-    render(minnie);
-  });
+    minnie.minMoveTime = time + 450 / Playset.speed.rate();
+  } else minnie.minMoveTime = 450 / Playset.speed.rate();
 }
 
 /* ---------- moves ---------- */
@@ -548,7 +538,7 @@ new MinnieMax({
     if (at.move.steps) madeBy.set(next.state, at.move);
     return next;
   },
-  onChange: ({ minnie }) => { game = minnie; think(minnie); },
+  onChange: ({ minnie, ...change }) => { game = minnie; think(minnie, change); },
   onReady: ({ minnie }) => {
     game = minnie;
     places.forEach((el, place) => el.addEventListener("click", () => tapPlace(minnie, place)));
